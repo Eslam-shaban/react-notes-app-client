@@ -1,19 +1,24 @@
 import { useRef } from "react";
 import { useAuth } from "../../contexts/auth";
+import { toast } from "react-toastify";
 
 const Login = () => {
 
     const LoginRef = useRef(null);
     const { loginUser } = useAuth();
 
-    const handleSubmit = (e) => {
+    const handleSubmit = async (e) => {
         e.preventDefault();
-        const formData = new FormData(LoginRef.current);
-        // console.log(formData)
-        const data = Object.fromEntries(formData)
-        // console.log(data)
-        loginUser(data);
-    }
+        try {
+            const formData = new FormData(LoginRef.current);
+            const data = Object.fromEntries(formData);
+            await loginUser(data);
+            toast.success("User logged in successfully");
+        } catch (error) {
+            toast.error(error.message || "Login failed");
+        }
+    };
+
     return (
         <>
 
@@ -24,9 +29,9 @@ const Login = () => {
                     className="flex flex-col gap-4"
                     onSubmit={handleSubmit}>
 
-                    <input type="email" placeholder="Email" name="email"
+                    <input required type="email" placeholder="Email" name="email"
                         className="p-2 border-2 rounded outline-none focus:border-blue-400 focus:shadow" />
-                    <input type="password" placeholder="Password" name="password"
+                    <input required type="password" placeholder="Password" name="password"
                         className="p-2 border-2 rounded outline-none focus:border-blue-400 focus:shadow" />
                     <button type="submit" className="w-full p-2 bg-blue-500 hover:bg-blue-400 text-white rounded shadow">Login</button>
                 </form>

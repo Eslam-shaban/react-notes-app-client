@@ -18,7 +18,7 @@ const Notes = () => {
     const { user } = useAuth();
 
     const handleDeleteNote = async (id) => {
-        const res = await fetch(`${import.meta.env.VITE_API_BASE_URL}/api/v1/notes/${id}`,
+        const res = await fetch(`${import.meta.env.VITE_API_BASE_URL}/notes/${id}`,
             {
                 method: 'DELETE',
                 headers: {
@@ -36,7 +36,7 @@ const Notes = () => {
     }
     const getAllNotes = async () => {
         try {
-            const res = await fetch(`${import.meta.env.VITE_API_BASE_URL}/api/v1/notes`, {
+            const res = await fetch(`${import.meta.env.VITE_API_BASE_URL}/notes`, {
                 method: 'GET',
                 headers: {
                     'Content-Type': 'application/json',

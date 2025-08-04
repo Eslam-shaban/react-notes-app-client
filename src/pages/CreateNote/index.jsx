@@ -18,7 +18,7 @@ const CreateNote = () => {
             color
         }
 
-        const res = await fetch(`${import.meta.env.VITE_API_BASE_URL}/api/v1/notes`,
+        const res = await fetch(`${import.meta.env.VITE_API_BASE_URL}/notes`,
             {
                 method: 'POST',
                 headers: {

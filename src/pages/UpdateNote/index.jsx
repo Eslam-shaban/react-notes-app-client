@@ -23,7 +23,7 @@ const UpdateNote = () => {
             color
         }
 
-        const res = await fetch(`${import.meta.env.VITE_API_BASE_URL}/api/v1/notes/${id}`,
+        const res = await fetch(`${import.meta.env.VITE_API_BASE_URL}/notes/${id}`,
             {
                 method: 'PUT',
                 headers: {
@@ -45,7 +45,7 @@ const UpdateNote = () => {
     }
     const getNote = async () => {
         try {
-            const res = await fetch(`${import.meta.env.VITE_API_BASE_URL}/api/v1/notes/${id}`, {
+            const res = await fetch(`${import.meta.env.VITE_API_BASE_URL}/notes/${id}`, {
                 method: 'GET',
                 headers: {
                     'Content-Type': 'application/json',
